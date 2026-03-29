@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PortCart</title>
+
+<style>
+body{margin:0;font-family:Poppins;background:#ffe066;}
+.slide{display:none;height:100vh;justify-content:center;align-items:center;flex-direction:column;}
+.active{display:flex;}
+
+/* LOGIN */
+.login-box{
+  background:#6a1b9a;
+  padding:30px;
+  border-radius:20px;
+  color:white;
+  text-align:center;
+  width:300px;
+}
+.login-box input{
+  width:90%;
+  padding:10px;
+  margin:10px 0;
+  border:none;
+  border-radius:8px;
+}
+
+/* WELCOME */
+.welcome{text-align:center;}
+.center-items span{
+  display:block;
+  margin:6px 0;
+  font-size:18px;
+}
+.provide{
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  margin-top:20px;
+  animation:pop 1s ease;
+}
+@keyframes pop{
+  0%{transform:scale(0.7);opacity:0;}
+  100%{transform:scale(1);opacity:1;}
+}
+
+/* CHAT */
+.chat{
+  width:90%;
+  max-width:800px;
+  height:75vh;
+  background:white;
+  border-radius:20px;
+  padding:10px;
+  display:flex;
+  flex-direction:column;
+}
+.messages{
+  flex:1;
+  overflow:auto;
+  background:#f9f9f9;
+  border-radius:10px;
+  padding:10px;
+}
+.msg{padding:10px;margin:5px;border-radius:10px;}
+.user{background:#4caf50;color:white;margin-left:auto;}
+.bot{background:#eee;white-space:pre-line;}
+
+.input-area{display:flex;gap:5px;}
+input{flex:1;padding:10px;border-radius:10px;border:1px solid gray;}
+
+.send-btn{background:#6a1b9a;color:white;}
+.clear-btn{background:#ffca28;}
+.back-btn{background:#ef5350;color:white;}
+.next-btn{background:#66bb6a;color:white;}
+
+.block{background:#d1c4e9;padding:10px;margin:5px;border-radius:10px;cursor:pointer;}
+.block-content{display:none;padding:8px;background:#ede7f6;border-radius:8px;white-space:pre-line;}
+
+.controls{display:flex;justify-content:space-between;margin-top:5px;}
+
+.history{background:#fff3e0;padding:5px;margin-top:10px;border-radius:8px;height:100px;overflow:auto;}
+
+/* PROFILE */
+.profile-box{
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  width:300px;
+}
+.profile-box input,.profile-box select{
+  width:100%;
+  padding:8px;
+  margin:5px 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SLIDE 1 -->
+<div class="slide active" id="slide1">
+<div class="login-box">
+<h2>PortCart</h2>
+<input id="email" placeholder="Email">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<button onclick="login()">Sign Up</button>
+</div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide" id="slide2">
+<div class="welcome">
+
+<h2>✨ Welcome to PortCart 🚀</h2>
+
+<div class="center-items">
+<span>📄 Resume</span>
+<span>💻 Skills</span>
+<span>🏢 Jobs</span>
+<span>🖼️ Portfolio</span>
+<span>🎯 Hackathon</span>
+<span>📝 Internships</span>
+</div>
+
+<div class="provide">
+<h3>⭐ What We Provide ✋</h3>
+<p>1️⃣ Step-by-step guidance</p>
+<p>2️⃣ Learning platforms</p>
+<p>3️⃣ Career path support</p>
+</div>
+
+<br>
+<button onclick="go(1)">Back</button>
+<button onclick="go(3)">Next</button>
+
+</div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide" id="slide3">
+<div class="chat">
+
+<h2>💬 Agent Assistant <span style="font-size:12px;">(Rule-Based)</span></h2>
+
+<div id="chat" class="messages"></div>
+
+<div class="input-area">
+<input id="input">
+<button class="send-btn" onclick="send()">Send</button>
+</div>
+
+<div class="controls">
+<button class="back-btn" onclick="go(2)">Back</button>
+<button class="clear-btn" onclick="clearChat()">Clear Chat</button>
+<button class="next-btn" onclick="go(4)">Next</button>
+</div>
+
+<div class="history">
+<h4>History</h4>
+<div id="historyContent"></div>
+</div>
+
+</div>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide" id="slide4">
+<div class="profile-box">
+
+<h3>Profile</h3>
+
+<input id="name" placeholder="Name">
+<input id="study" placeholder="Study">
+
+<input id="pemail" disabled>
+<input id="ppass" disabled>
+
+<select>
+<option>Male</option>
+<option>Female</option>
+</select>
+
+<p>Time: <span id="time">0</span>s</p>
+
+<select onchange="theme(this.value)">
+<option value="default">Default</option>
+<option value="light">Light</option>
+<option value="dark">Dark</option>
+</select>
+
+<button onclick="saveProfile()">Save</button>
+<button onclick="logout()">Logout</button>
+<button onclick="go(3)">Back</button>
+
+</div>
+</div>
+
+<script>
+
+/* NAV */
+function go(n){
+document.querySelectorAll(".slide").forEach(s=>s.classList.remove("active"));
+document.getElementById("slide"+n).classList.add("active");
+}
+
+/* LOGIN */
+function login(){
+pemail.value=email.value;
+ppass.value=pass.value;
+go(2);
+}
+
+/* TIMER */
+let t=0;
+setInterval(()=>{t++;time.innerText=t;},1000);
+
+/* CHAT */
+function addMsg(t,type){
+chat.innerHTML+=`<div class="msg ${type}">${t}</div>`;
+chat.scrollTop=chat.scrollHeight;
+}
+
+/* HISTORY */
+function addHistory(title){
+const d=document.createElement("div");
+d.innerText=title;
+historyContent.appendChild(d);
+}
+
+/* SKILLS */
+const skills={
+"C":"Why: Foundation\nWhere: Systems\nHow: Practice\nPlatforms: GFG\nExample: Calculator",
+"C++":"Why: OOP\nWhere: Apps\nHow: STL\nPlatforms: LeetCode\nExample: Sorting",
+"Java":"Why: Backend\nWhere: Enterprise\nHow: OOP\nPlatforms: Udemy\nExample: Bank app",
+"Python":"Why: Easy\nWhere: AI\nHow: Projects\nPlatforms: Coursera\nExample: Data",
+"HTML":"Why: Web\nWhere: Frontend\nHow: Practice\nPlatforms: W3Schools\nExample: Website",
+"DSA":"Why: Interviews\nWhere: Jobs\nHow: Practice\nPlatforms: LeetCode\nExample: Algorithms"
+};
+
+function createBlock(t,c){
+const b=document.createElement("div");
+b.className="block";
+b.innerText=t;
+
+const inner=document.createElement("div");
+inner.className="block-content";
+inner.innerText=c;
+
+b.onclick=()=>inner.style.display=inner.style.display==="block"?"none":"block";
+
+chat.appendChild(b);
+chat.appendChild(inner);
+}
+
+/* SEND */
+function send(){
+let text=input.value.toLowerCase().trim();
+if(!text) return;
+
+addMsg(input.value,"user");
+input.value="";
+
+if(text.includes("portfolio")) text="portfolio";
+if(text.includes("intern")) text="internships";
+if(text.includes("job")) text="jobs";
+if(text.includes("skill")) text="skills";
+if(text.includes("software")) text="software";
+if(text.includes("hardware")) text="hardware";
+
+if(text==="hi"){
+addMsg("Hi 👋 Try skills, jobs, resume, portfolio, internships, hackathon","bot");
+addHistory("Hi");
+}
+
+else if(text==="skills"){
+addMsg("Software or Hardware?","bot");
+addHistory("Skills");
+}
+
+else if(text==="software"){
+Object.keys(skills).forEach(s=>createBlock(s,skills[s]));
+addHistory("Software Skills");
+}
+
+else if(text==="hardware"){
+const hw={
+"Arduino":"Why: Electronics\nWhere: IoT\nHow: Practice\nPlatforms: YouTube\nExample: LED",
+"Raspberry Pi":"Why: Automation\nWhere: Smart systems\nHow: Projects\nPlatforms: Docs\nExample: Home automation"
+};
+Object.keys(hw).forEach(s=>createBlock(s,hw[s]));
+addHistory("Hardware Skills");
+}
+
+/* JOBS */
+else if(text==="jobs"){
+addMsg(
+"💼 Job Preparation:\n\n"+
+"1. Learn DSA\nUnderstand problem solving and algorithms.\n\n"+
+"2. Practice Coding\nSolve problems daily on coding platforms.\n\n"+
+"3. Build Projects\nCreate real-world applications.\n\n"+
+"4. Apply Daily\nUse job portals consistently.\n\n"+
+"5. Prepare Interviews\nRevise basics and HR questions.",
+"bot");
+addHistory("Jobs");
+}
+
+/* RESUME */
+else if(text==="resume"){
+addMsg(
+"📄 Resume Guide:\n\n"+
+"1. Add Personal Details\nKeep it clear and simple.\n\n"+
+"2. Add Skills\nOnly relevant skills.\n\n"+
+"3. Add Projects\nExplain clearly.\n\n"+
+"4. Clean Format\nAvoid clutter.\n\n"+
+"5. One Page\nKeep it short.",
+"bot");
+addHistory("Resume");
+}
+
+/* INTERNSHIPS */
+else if(text==="internships"){
+addMsg(
+"📝 Internship Guide:\n\n"+
+"1. Learn Skills\nStart basics.\n\n"+
+"2. Build Projects\nMini projects.\n\n"+
+"3. Apply Online\nUse platforms.\n\n"+
+"4. Email Companies\nDirect approach.\n\n"+
+"5. Practice Interviews\nExplain projects.",
+"bot");
+addHistory("Internships");
+}
+
+/* PORTFOLIO */
+else if(text==="portfolio"){
+addMsg(
+"🖼 Portfolio Guide:\n\n"+
+"1. Create Website\nSimple site.\n\n"+
+"2. Add Projects\nBest works.\n\n"+
+"3. GitHub\nShow code.\n\n"+
+"4. Describe\nExplain clearly.\n\n"+
+"5. Host Online\nDeploy site.",
+"bot");
+addHistory("Portfolio");
+}
+
+/* HACKATHON */
+else if(text==="hackathon"){
+addMsg(
+"🎯 Hackathon Guide:\n\n"+
+"1. Idea\nPick problem.\n\n"+
+"2. Build\nPrototype.\n\n"+
+"3. Team\nDivide work.\n\n"+
+"4. Tools\nUse tech.\n\n"+
+"5. Pitch\nExplain clearly.",
+"bot");
+addHistory("Hackathon");
+}
+
+else{
+addMsg("Try valid option 🙂","bot");
+}
+}
+
+/* CLEAR */
+function clearChat(){chat.innerHTML="";}
+
+/* PROFILE */
+function saveProfile(){alert("Saved!");}
+
+/* THEME */
+function theme(t){
+if(t==="light") document.body.style.background="#fff";
+else if(t==="dark") document.body.style.background="#000";
+else document.body.style.background="#ffe066";
+}
+
+/* LOGOUT */
+function logout(){
+if(confirm("Are you sure you want to log out?")){
+alert("Visit next time 😊");
+go(1);
+}
+}
+
+</script>
+</body>
+</html>
